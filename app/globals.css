@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --brand-navy: #061830;
+  --brand-accent: #f7a223;
+  --brand-light: #f5f5f5;
+  --brand-dark-gray: #1a1a1a;
+  --brand-white: #ffffff;
+}
+
+@theme inline {
+  --color-brand-navy: #061830;
+  --color-brand-accent: #f7a223;
+  --color-brand-light: #f5f5f5;
+  --color-brand-dark-gray: #1a1a1a;
+  --color-brand-white: #ffffff;
+  --font-sans: var(--font-montserrat);
+  --font-display: var(--font-montserrat);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--brand-white);
+  color: var(--brand-dark-gray);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Flex column layout: allow main (and similar) to shrink so wide children don’t force horizontal overflow */
+main {
+  min-width: 0;
+}
+
+@keyframes snec-move-top {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes snec-move-right {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes snec-move-bottom {
+  0% {
+    right: -100%;
+  }
+  100% {
+    right: 100%;
+  }
+}
+
+@keyframes snec-move-left {
+  0% {
+    bottom: -100%;
+  }
+  100% {
+    bottom: 100%;
+  }
+}
+
+.snec-edge-flow {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.snec-edge-flow .snec-line {
+  position: absolute;
+  opacity: 0.8;
+  background: linear-gradient(90deg, transparent, #f7a223, transparent);
+  box-shadow: 0 0 6px rgba(247, 162, 35, 0.5);
+  pointer-events: none;
+}
+
+.snec-edge-flow .snec-line.top {
+  height: 1px;
+  width: 100%;
+  top: 0;
+  left: -100%;
+  animation: snec-move-top 2s linear infinite;
+}
+
+.snec-edge-flow .snec-line.right {
+  width: 1px;
+  height: 100%;
+  top: -100%;
+  right: 0;
+  background: linear-gradient(180deg, transparent, #f7a223, transparent);
+  animation: snec-move-right 2s linear infinite 0.5s;
+}
+
+.snec-edge-flow .snec-line.bottom {
+  height: 1px;
+  width: 100%;
+  bottom: 0;
+  right: -100%;
+  animation: snec-move-bottom 2s linear infinite 1s;
+}
+
+.snec-edge-flow .snec-line.left {
+  width: 1px;
+  height: 100%;
+  bottom: -100%;
+  left: 0;
+  background: linear-gradient(180deg, transparent, #f7a223, transparent);
+  animation: snec-move-left 2s linear infinite 1.5s;
+}
+
+.snec-edge-flow:hover .snec-line {
+  box-shadow: 0 0 10px rgba(247, 162, 35, 0.6);
+}
+
+@media (max-width: 639px) {
+  .snec-edge-flow .snec-line.top,
+  .snec-edge-flow .snec-line.right,
+  .snec-edge-flow .snec-line.bottom,
+  .snec-edge-flow .snec-line.left {
+    animation-duration: 3s;
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snec-edge-flow .snec-line {
+    animation: none !important;
+  }
+}
